@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>보존과학기술자 기출 위키</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;600;700&display=swap">
+<style>
+/* VOICE everyday study reference: calm, dense, exact
+   IDEA a conservation condition report crossed with dancheong colour: ruled record sheets, ultramarine band
+   PICTURE the exam map: a year x field grid whose filled cells show what was asked when
+   COLOUR white ground, ink black, dancheong ultramarine dominant, vermilion accent for the newest year and law changes
+   TYPE IBM Plex Sans KR 700 for titles, 400 for text
+   LAYOUT blue header band with search and nav; first screen = title + exam map; phone stacks map under title */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1320);--ink:light-dark(#16181d,#e9ebf2);--mute:light-dark(#5b6070,#a3a9bb);--line:light-dark(#d9dce5,#2a3146);--soft:light-dark(#f2f4f9,#171d2e);--blue:light-dark(#1f3a8a,#7d9cf5);--band:#1b3278;--red:light-dark(#d6402a,#ff7a63);--c1:light-dark(#c9d5f5,#2b3d73);--c2:light-dark(#6f8fe0,#4f6fd0);--c3:light-dark(#1f3a8a,#a9c0ff)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "IBM Plex Sans KR",system-ui,sans-serif;overflow-x:clip}
+a{color:var(--blue)}
+header{background:var(--band);color:#fff;padding:14px max(4vw,16px) 0}
+.hrow{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;justify-content:space-between}
+.brand{font-weight:700;font-size:19px;color:#fff;text-decoration:none;letter-spacing:-.01em}
+#q{font:inherit;font-size:16px;width:min(340px,100%);padding:9px 12px;border-radius:8px;border:1px solid #5d74c4;background:#13245d;color:#fff;min-height:44px}
+#q::placeholder{color:#aebbe8}
+#q:focus{outline:2px solid #ffd37a;outline-offset:1px}
+nav{display:flex;gap:2px;overflow-x:auto;margin-top:10px;scrollbar-width:thin}
+nav a{flex:none;color:#dfe6ff;text-decoration:none;padding:10px 11px;font-size:15px;border-bottom:3px solid transparent;white-space:nowrap}
+nav a:hover{color:#fff}
+nav a.on{color:#fff;border-color:#ff8a70;font-weight:600}
+nav .sep{flex:none;width:1px;background:#4a60ad;margin:10px 6px}
+main{max-width:1240px;margin:0 auto;padding:clamp(22px,3vw,40px) max(4vw,16px) 64px}
+h1{font-size:clamp(30px,4.4vw,46px);line-height:1.1;letter-spacing:-.02em;margin:0 0 10px;text-wrap:balance}
+h2{font-size:24px;line-height:1.25;margin:44px 0 12px;letter-spacing:-.01em}
+h3{font-size:19px;margin:28px 0 8px}
+.lead{color:var(--mute);max-width:70ch;margin:0 0 22px}
+.grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px 40px}
+.map{display:grid;grid-template-columns:minmax(8.5em,auto) repeat(13,minmax(0,1fr)) 2.6em;gap:3px;align-items:center;font-size:14px}
+.map .yh{font-size:12px;color:var(--mute);text-align:center}
+.map .yh.new{color:var(--red);font-weight:700}
+.map .lab{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding-right:6px}
+.map .lab a{color:var(--ink);text-decoration:none}
+.map .lab a:hover{text-decoration:underline}
+.map .n{text-align:right;font-weight:600;font-variant-numeric:tabular-nums}
+.cell{aspect-ratio:1;border-radius:3px;background:var(--soft);display:block;max-height:34px;position:relative}
+.cell.v1{background:var(--c2)}.cell.v2{background:var(--c3)}.cell.v3{background:var(--red)}
+a.cell:focus-visible{outline:2px solid var(--red)}
+.legend{display:flex;flex-wrap:wrap;gap:14px;color:var(--mute);font-size:13px;margin-top:10px;align-items:center}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:2px;vertical-align:-1px;margin-right:5px}
+.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:10px;overflow:hidden;margin:22px 0}
+.stats div{background:var(--bg);padding:14px 16px}
+.stats b{display:block;font-size:clamp(24px,3vw,32px);line-height:1.1;font-variant-numeric:tabular-nums}
+.stats span{color:var(--mute);font-size:14px}
+.years{display:grid;grid-template-columns:repeat(auto-fill,minmax(8.5em,1fr));gap:8px}
+.years a{display:block;border:1px solid var(--line);border-radius:8px;padding:10px 12px;text-decoration:none;color:var(--ink);min-height:44px}
+.years a:hover{border-color:var(--blue)}
+.years b{font-size:18px}.years span{display:block;color:var(--mute);font-size:13px}
+.bars{display:grid;grid-template-columns:minmax(8em,auto) minmax(0,1fr) 2.6em;gap:6px 10px;align-items:center;font-size:15px}
+.bar{height:14px;background:var(--soft);border-radius:3px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--blue)}
+.bars .n{text-align:right;font-variant-numeric:tabular-nums;font-weight:600}
+.insight{border-left:4px solid var(--red);padding:4px 0 4px 40px;margin:18px 0}
+.insight li{margin:6px 0}
+.tbl{overflow-x:auto;margin:12px 0}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{border-bottom:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+th{font-weight:600;color:var(--mute);font-size:14px;border-bottom:2px solid var(--ink)}
+td.c,th.c{text-align:center;white-space:nowrap}
+td:first-child{white-space:nowrap}
+.chip{display:inline-block;font-size:13px;border:1px solid var(--line);border-radius:999px;padding:1px 9px;margin:2px 4px 2px 0;color:var(--mute);white-space:nowrap}
+.tag-red{color:var(--red);border-color:var(--red)}
+details{border-top:1px solid var(--line)}
+details:last-of-type{border-bottom:1px solid var(--line)}
+summary{cursor:pointer;padding:9px 2px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;min-height:44px}
+summary .strip{display:grid;grid-template-columns:repeat(13,10px);gap:2px}
+summary .strip i{height:14px;border-radius:2px;background:var(--soft)}
+summary .strip i.v1{background:var(--c2)}summary .strip i.v2{background:var(--c3)}
+details ul{margin:4px 0 14px;padding-left:20px;font-size:15px}
+.doc{display:grid;grid-template-columns:200px minmax(0,1fr);gap:40px}
+.toc{position:sticky;top:16px;align-self:start;font-size:14px;border-left:2px solid var(--line);padding-left:12px}
+.toc a{display:block;color:var(--mute);text-decoration:none;padding:5px 0}
+.toc a:hover{color:var(--blue)}
+.md{max-width:78ch}
+.md h1{font-size:clamp(28px,3.6vw,40px)}
+.md h2{border-top:2px solid var(--ink);padding-top:14px}
+.md h3{color:var(--blue)}
+.md blockquote{margin:16px 0;padding:6px 16px;border-left:4px solid var(--line);color:var(--mute)}
+.md table{font-size:14px}
+.md :target,.hit{background:light-dark(#fff3c4,#3a3313);border-radius:4px}
+.res{border-bottom:1px solid var(--line);padding:12px 0}
+.res a{font-weight:600}
+.res p{margin:4px 0 0;color:var(--mute);font-size:15px}
+mark{background:light-dark(#ffe58a,#6b5a12);color:inherit}
+.muted{color:var(--mute);font-size:14px}
+#load{color:var(--mute)}
+.qbox{border:1px solid var(--line);border-radius:8px;margin:8px 0 14px;background:var(--soft)}
+.qbox>summary{display:block;min-height:0;padding:7px 12px;font-size:14px;color:var(--blue)}
+.qbox[open]>summary{border-bottom:1px solid var(--line)}
+.qbox .qin{padding:10px 12px}
+.qimg{display:block;max-width:100%;height:auto;background:#fff;border-radius:4px}
+@media(prefers-color-scheme:dark){.qimg{filter:invert(.88) hue-rotate(180deg)}}
+.qtext{white-space:pre-line;font-size:15px;margin:0}
+td .qbox{margin:8px 0 0}
+.qtools{display:flex;gap:10px;flex-wrap:wrap;margin:6px 0 20px}
+.qtools button{font:inherit;font-size:14px;padding:6px 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);cursor:pointer;min-height:36px}
+.exam .qitem{border-top:1px solid var(--line);padding:16px 0}
+.exam .ans{margin-top:8px;font-size:14px}
+.exam .ans summary{display:inline-block;min-height:0;padding:2px 0;color:var(--blue)}
+footer{border-top:1px solid var(--line);color:var(--mute);font-size:13px;padding:18px max(4vw,16px) 32px;max-width:1240px;margin:0 auto}
+@media(max-width:860px){.grid2,.doc{grid-template-columns:minmax(0,1fr)}.toc{position:static;border-left:0;padding:0;display:flex;flex-wrap:wrap;gap:4px 14px}}
+@media(max-width:600px){.map{grid-template-columns:6.4em repeat(13,minmax(0,1fr)) 1.8em;gap:2px;font-size:12.5px}.map .yh{font-size:10px}.bars{grid-template-columns:6.5em minmax(0,1fr) 2em;font-size:14px}summary .strip{grid-template-columns:repeat(13,6px)}table{font-size:13px}th,td{padding:6px 5px}}
+@media(prefers-reduced-motion:no-preference){.cell,.bar i{transition:transform .15s}.cell:hover{transform:scale(1.18)}}
+</style>
+</head>
+<body>
+<header>
+  <div class="hrow">
+    <a class="brand" href="#home">보존과학기술자 기출 위키</a>
+    <input id="q" type="search" placeholder="해설·문제 전체 검색 (예: 탈염, 하도급, XRD)" aria-label="해설과 문제 검색" autocomplete="off">
+  </div>
+  <nav id="nav" aria-label="주 메뉴"></nav>
+</header>
+<main id="main"><p id="load">해설 데이터를 불러오는 중…</p></main>
+<footer>Q-net 공개 시험문제·최종정답을 바탕으로 정리한 학습용 해설입니다. 법령 판정은 2026년 12월 현행 법령 기준이며, 시험 전에는 국가법령정보센터에서 최신 조문을 확인하세요.</footer>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/marked/12.0.2/marked.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/dompurify/3.1.6/purify.min.js"></script>
+<script>
+{
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const YRS = []; for (let y = 2014; y <= 2026; y++) YRS.push(y);
+const LAST = 2026;
+const CODE = {stone:'stone',metal:'metal',wood:'wood',paper:'paper',ceramic:'ceramic',textile:'textile',mural:'mural',env:'env',analysis:'analysis',dating:'dating',ethics:'ethics'};
+const CHANGE = v => /정답 변경|폐지|근거 변경|미확인/.test(v);
+let D = null, IDX = [];
+
+const group = (arr, k) => arr.reduce((m, x) => ((m[x[k]] ||= []).push(x), m), {});
+const sorted = m => Object.entries(m).sort((a, b) => b[1].length - a[1].length);
+const eLink = e => `#y${e.y}-e${e.s}-${e.n}`;
+const lLink = l => `#y${l.y}-l${l.n}`;
+const eName = e => `${e.y} ${e.s}교시 ${e.n}번`;
+
+function nav(active) {
+  const items = [['home','홈'],['freq','출제 빈도'],['chem','화학 단원별'],['changes','신법 변경 문항']];
+  let h = items.map(([k,t]) => `<a href="#${k}" class="${active===k?'on':''}">${t}</a>`).join('') + '<span class="sep"></span>';
+  h += YRS.map(y => `<a href="#y${y}" class="${active==='y'+y?'on':''}">${y}</a>`).join('');
+  $('#nav').innerHTML = h;
+  const on = $('#nav .on'); if (on) on.scrollIntoView({block:'nearest', inline:'nearest'});
+}
+
+function mapGrid(rows) {
+  let h = `<div class="map" role="table" aria-label="연도별 출제 지도"><span></span>` +
+    YRS.map(y => `<span class="yh ${y===LAST?'new':''}">${String(y).slice(2)}</span>`).join('') + '<span class="yh">계</span>';
+  for (const r of rows) {
+    h += `<span class="lab"><a href="${r.href}">${esc(r.label)}</a></span>`;
+    for (const y of YRS) {
+      const its = r.items.filter(x => x.y === y);
+      if (!its.length) { h += '<span class="cell"></span>'; continue; }
+      const t = its.map(x => `${x.y} ${x.t}`).join(' / ');
+      h += `<a class="cell v${Math.min(its.length,2)}" href="${r.cellHref(its[0])}" title="${esc(t)}" aria-label="${esc(t)}"></a>`;
+    }
+    h += `<span class="n">${r.items.length}</span>`;
+  }
+  return h + '</div>';
+}
+
+function bars(rows) {
+  const max = Math.max(...rows.map(r => r[1]));
+  return '<div class="bars">' + rows.map(([l, n, href]) =>
+    `<span>${href ? `<a href="${href}">${esc(l)}</a>` : esc(l)}</span><span class="bar"><i style="width:${(n/max*100).toFixed(1)}%"></i></span><span class="n">${n}</span>`).join('') + '</div>';
+}
+
+function essayRows() {
+  return sorted(group(D.essays, 'c')).map(([c, items]) => ({label: D.cats[c], href: '#cat-' + c, items, cellHref: eLink}));
+}
+
+function home() {
+  nav('home');
+  const ch = D.law.filter(l => CHANGE(l.v)).length;
+  $('#main').innerHTML = `
+  <h1>보존과학기술자 기출 해설 위키</h1>
+  <p class="lead">2014년 제32회부터 2026년 제44회까지 13회분의 기출 해설을 한곳에 모았습니다. 아래 출제 지도의 칸을 누르면 그 문항 해설로 바로 이동합니다.</p>
+  <div class="grid2">
+    <section>
+      <h3 style="margin-top:0">서술형 출제 지도 (2·3교시, 분야 × 연도)</h3>
+      ${mapGrid(essayRows())}
+      <div class="legend"><span><i style="background:var(--c2)"></i>1문항</span><span><i style="background:var(--c3)"></i>2문항</span><span><i style="background:var(--soft)"></i>미출제</span></div>
+    </section>
+    <section>
+      <div class="stats" style="margin-top:0">
+        <div><b>${D.years.length}</b><span>회차 (2014–2026)</span></div>
+        <div><b>${D.law.length}</b><span>법령 문항</span></div>
+        <div><b>${D.chem.length}</b><span>화학 문항</span></div>
+        <div><b>${D.essays.length}</b><span>서술형 문항</span></div>
+      </div>
+      <h3>먼저 볼 페이지</h3>
+      <ul>
+        <li><a href="#freq">출제 빈도 분석</a>: 서술형 분야, 법령 주제, 화학 단원별로 자주 나온 유형과 학습 우선순위를 정리했습니다.</li>
+        <li><a href="#chem">화학 단원별 정리</a>: 화학 ${D.chem.length}문항을 일반화학 교재 목차에 맞춘 13개 단원으로 묶고 단원마다 핵심 포인트와 전 문항 해설을 붙였습니다.</li>
+        <li><a href="#changes">신법 변경 문항 ${ch}개</a>: 현행법으로 풀면 정답이 바뀌거나 출제할 수 없게 된 문항입니다.</li>
+        <li>상단 검색창에서 모든 해설을 낱말로 찾을 수 있습니다.</li>
+      </ul>
+      <h3>연도별 해설</h3>
+      <div class="years">${D.years.map(y => `<a href="#y${y.y}"><b>${y.y}</b><span>제${y.kai}회</span></a>`).join('')}</div>
+    </section>
+  </div>`;
+}
+
+function freq() {
+  nav('freq');
+  const E = D.essays, L = D.law, C = D.chem;
+  const tags = sorted(E.reduce((m, e) => (e.tags.forEach(t => (m[t] ||= []).push(e)), m), {})).filter(([, v]) => v.length >= 3);
+  const st = sorted(group(L, 'st'));
+  const tp = sorted(group(L, 'tp'));
+  const cc = sorted(group(C, 'c'));
+  const sub = sorted(group(C.filter(c => c.sub), 'sub'));
+  const yearsOf = its => new Set(its.map(x => x.y)).size;
+  const strip = its => '<span class="strip" aria-hidden="true">' + YRS.map(y => { const n = its.filter(x => x.y === y).length; return `<i class="${n ? 'v' + Math.min(n, 2) : ''}"></i>`; }).join('') + '</span>';
+  $('#main').innerHTML = `
+  <h1>출제 빈도 분석</h1>
+  <p class="lead">13회분 법령 ${L.length}문항, 화학 ${C.length}문항, 서술형 ${E.length}문항을 분야와 주제별로 나눠 셌습니다. 서술형 분야는 문항마다 손으로 분류했고, 법령은 해설의 현행 근거 조문, 화학은 해설 핵심어를 기준으로 나눴습니다.</p>
+
+  <h2>학습 우선순위 한눈에 보기</h2>
+  <ol class="insight">
+    <li><b>법령은 수리법과 문화유산법이 절반 이상입니다.</b> 현행 근거 기준으로 문화유산법 ${(group(L,'st')['문화유산법']||[]).length}, 국가유산수리법 ${(group(L,'st')['국가유산수리법']||[]).length}, 매장유산법 ${(group(L,'st')['매장유산법']||[]).length}, 고도보존법 ${(group(L,'st')['고도보존법']||[]).length}문항입니다. 회차마다 수리법 약 7문항, 매장유산법 약 5문항, 고도법 2~3문항이 고정으로 나옵니다.</li>
+    <li><b>도급·하도급은 13회 모두 나왔습니다.</b> 수리기술자, 매매업, 고도 지정, 발굴·보존조치도 거의 매회 나오는 단골 주제입니다.</li>
+    <li><b>2020년 이후 무형유산법, 2021년 이후 국민신탁법이 매회 1문항 이상 나옵니다.</b> 2025~2026년에는 자연유산법(명승·천연기념물) 문항도 늘었습니다.</li>
+    <li><b>서술형은 재질별 보존처리가 중심입니다.</b> 지류·서화, 금속, 석조, 목재가 가장 자주 나옵니다. 13회 모두 이 네 분야 중 하나 이상이 나왔고, 11개 회차에는 두 분야 이상이 나왔습니다.</li>
+    <li><b>2020년 이후 과학적 조사·분석 문제가 늘었습니다.</b> XRD, CT, 가스크로마토그래피, 3D 디지털 기록, 비파괴 영상처럼 장비 원리를 묻습니다. 연대측정도 2017, 2019, 2023, 2025, 2026년에 나왔습니다.</li>
+    <li><b>화학은 일반화학 개념에 보존과학 응용이 섞여 나옵니다.</b> 응용 문항은 금속 부식물(난토카이트·적동석 등), 안료, 수침목재 함침제(PEG·당알코올), 합성수지가 반복됩니다.</li>
+  </ol>
+
+  <h2>서술형: 분야별 출제 수</h2>
+  <p class="muted">칸을 누르면 그 문항 해설로 이동합니다. 분야 이름을 누르면 그 분야 문항 목록을 봅니다.</p>
+  ${mapGrid(essayRows())}
+  <h3>여러 분야에 걸쳐 반복된 키워드 (3회 이상)</h3>
+  <div class="tbl"><table><thead><tr><th>키워드</th><th class="c">횟수</th><th>문항</th></tr></thead><tbody>
+  ${tags.map(([t, its]) => `<tr><td>${esc(t)}</td><td class="c">${its.length}</td><td>${its.map(e => `<a href="${eLink(e)}">${e.y} ${esc(e.t)}</a>`).join(' · ')}</td></tr>`).join('')}
+  </tbody></table></div>
+
+  <h2>법령: 현행 근거 법령별</h2>
+  ${bars(st.map(([k, v]) => [k, v.length]))}
+  <h2>법령: 자주 나온 세부 주제</h2>
+  <p class="muted">오른쪽 막대 줄은 2014년부터 2026년까지 출제 여부입니다. 펼치면 문항 목록이 나옵니다.</p>
+  ${tp.map(([k, its]) => `<details><summary><span><b>${esc(k)}</b> <span class="muted">${its.length}문항 · ${yearsOf(its)}개 회차</span></span>${strip(its)}</summary>
+    <ul>${its.map(l => `<li><a href="${lLink(l)}">${l.y}년 ${l.n}번</a> ${esc(l.t)} ${CHANGE(l.v) ? `<span class="chip tag-red">${esc(l.v)}</span>` : ''}</li>`).join('')}</ul></details>`).join('')}
+
+  <h2>화학: 단원별</h2>
+  <p class="muted">교재 목차 순 13개 단원으로 다시 묶은 전 문항 해설은 <a href="#chem">화학 단원별 정리</a>에 있습니다.</p>
+  ${bars(cc.map(([k, v]) => [k, v.length]))}
+  <h3>보존과학 응용 문항의 세부 주제</h3>
+  ${bars(sub.map(([k, v]) => [k, v.length]))}
+  ${cc.map(([k, its]) => `<details><summary><span><b>${esc(k)}</b> <span class="muted">${its.length}문항</span></span>${strip(its)}</summary>
+    <ul>${its.map(c => `<li><a href="#y${c.y}-chem">${c.y}년 ${c.n}번</a> (${esc(c.ans)}) ${esc(c.x.replace(/\*\*/g, '').slice(0, 90))}…</li>`).join('')}</ul></details>`).join('')}
+  <p class="muted">화학 분류는 해설 문장의 핵심어로 나눈 뒤 어긋난 문항을 손으로 고쳤습니다. 한 문항이 여러 단원에 걸치면 하나로만 셉니다.</p>`;
+}
+
+function chemUnits(anchor) {
+  nav('chem');
+  const C = D.chem, U = D.units, tot = C.length;
+  const by = Object.fromEntries(U.map(([k]) => [k, C.filter(c => c.u === k).sort((a, b) => a.y - b.y || a.n - b.n)]));
+  const gen = U.slice(0, 11).reduce((s, [k]) => s + by[k].length, 0);
+  const fmt = x => esc(x).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>');
+  const rows = U.map(([k, name]) => ({label: `${k}. ${name}`, href: '#chem-' + k, items: by[k].map(c => ({y: c.y, t: `${c.n}번 (${c.ans})`})), cellHref: x => `#y${x.y}-chem`}));
+  $('#main').innerHTML = `
+  <h1>화학 기출 단원별 정리</h1>
+  <p class="lead">1교시 화학 ${tot}문항 중 ${Math.round(gen / tot * 100)}%가 일반화학이고, 분석기기(${by['12'].length}문항)와 보존처리 재료(${by['13'].length}문항)는 매년 5~7문항씩 꾸준히 나옵니다. 일반화학 교재 목차에 맞춰 13개 단원으로 묶었습니다. 2014–2019년은 51~75번, 2020년부터는 26~50번입니다.</p>
+  <h2>단원별 문항 수</h2>
+  ${bars(U.map(([k, name]) => [`${k}. ${name}`, by[k].length, '#chem-' + k]))}
+  <h2>연도별 출제 지도</h2>
+  <p class="muted">칸을 누르면 그해 화학 해설로, 단원 이름을 누르면 아래 단원 표로 이동합니다.</p>
+  ${mapGrid(rows)}
+  <div class="legend"><span><i style="background:var(--c2)"></i>1문항</span><span><i style="background:var(--c3)"></i>2문항 이상</span><span><i style="background:var(--soft)"></i>미출제</span></div>
+  ${U.map(([k, name, tip]) => `<h2 id="chem-${k}">${k}. ${esc(name)} <span class="muted">${by[k].length}문항 · 연 ${(by[k].length / 13).toFixed(1)}</span></h2>
+  <p><b>핵심 포인트</b>: ${esc(tip)}</p>
+  <div class="tbl"><table class="stack"><thead><tr><th class="c">연도</th><th class="c">번호</th><th class="c">정답</th><th>해설</th></tr></thead><tbody>
+  ${by[k].map(c => `<tr><td class="c"><a href="#y${c.y}-chem">${c.y}</a></td><td class="c">${c.n}</td><td class="c">${esc(c.ans)}</td><td>${fmt(c.x)}</td></tr>`).join('')}
+  </tbody></table></div>`).join('')}
+  <p class="muted">분류는 해설 핵심어로 먼저 나눈 뒤 문항을 하나씩 보며 고쳤습니다. 한 문항이 여러 단원에 걸치면 주로 묻는 개념 하나로만 셉니다.</p>`;
+  const t = anchor && document.getElementById(anchor);
+  if (t) { t.scrollIntoView(); (document.fonts ? document.fonts.ready : Promise.resolve()).then(() => t.scrollIntoView()); } else window.scrollTo(0, 0);
+}
+
+function changes() {
+  nav('changes');
+  const L = D.law.filter(l => CHANGE(l.v));
+  $('#main').innerHTML = `
+  <h1>신법 변경 문항</h1>
+  <p class="lead">현행 법령(2026년 12월 기준)으로 다시 풀면 정답이 바뀌거나, 근거 조문이 없어져 출제할 수 없거나, 현행 조문을 확인하지 못한 ${L.length}문항입니다. 시험 직전에는 이 표의 신법 정답으로 외우세요.</p>
+  <div class="tbl"><table><thead><tr><th class="c">연도·번호</th><th>주제</th><th class="c">판정</th><th class="c">공식 → 신법</th><th>바뀐 내용</th></tr></thead><tbody>
+  ${L.map(l => `<tr><td class="c"><a href="${lLink(l)}">${l.y}-${l.n}</a></td><td>${esc(l.t)}</td><td class="c"><span class="chip tag-red">${esc(l.v)}</span></td><td class="c">${esc(l.ans)} → ${esc(l.nv)}</td><td>${esc(l.note.replace(/\*\*/g, ''))}</td></tr>`).join('')}
+  </tbody></table></div>
+  <p class="muted">'이관'(조문만 다른 법으로 옮겨지고 정답은 같은 문항)과 '용어 변경'은 각 연도 해설의 표에서 확인할 수 있습니다.</p>`;
+}
+
+function cat(c) {
+  nav('freq');
+  const its = D.essays.filter(e => e.c === c);
+  if (!its.length) return home();
+  $('#main').innerHTML = `
+  <h1>${esc(D.cats[c])}</h1>
+  <p class="lead">서술형 ${its.length}문항이 ${new Set(its.map(e => e.y)).size}개 회차에 나왔습니다. 제목을 누르면 모범답안으로 이동합니다.</p>
+  <div class="tbl"><table><thead><tr><th class="c">연도</th><th class="c">교시·번호</th><th>문제</th><th class="c">배점</th><th>키워드</th></tr></thead><tbody>
+  ${its.map(e => `<tr><td class="c">${e.y}</td><td class="c">${e.s}교시 ${e.n}번</td><td><a href="${eLink(e)}">${esc(e.t)}</a></td><td class="c">${e.p}점</td><td>${e.tags.map(t => `<span class="chip">${esc(t)}</span>`).join('')}</td></tr>`).join('')}
+  </tbody></table></div>
+  <h3>다른 분야</h3>
+  <p>${Object.entries(D.cats).filter(([k]) => k !== c).map(([k, v]) => `<a class="chip" href="#cat-${k}">${esc(v)}</a>`).join('')}</p>`;
+}
+
+function renderMd(md) {
+  return DOMPurify.sanitize(marked.parse(md));
+}
+
+function year(y, anchor) {
+  const Y = D.years.find(x => x.y === y);
+  if (!Y) return home();
+  nav('y' + y);
+  const div = document.createElement('div');
+  div.className = 'md';
+  div.innerHTML = renderMd(Y.md);
+  let sec = '', toc = [];
+  for (const el of div.querySelectorAll('h2,h3,p')) {
+    const t = el.textContent.trim();
+    if (el.tagName === 'H2') {
+      sec = /법령/.test(t) ? 'law' : /화학/.test(t) ? 'chem' : /^2교시/.test(t) ? 's2' : /^3교시/.test(t) ? 's3' : '';
+      if (sec) { el.id = `y${y}-${sec}`; toc.push([el.id, t.replace(/\s*\(.*\)$/, '')]); }
+    } else if (el.tagName === 'H3' && /^s[23]$/.test(sec)) {
+      const m = t.match(/^(?:문제 )?(\d+)\./);
+      if (m) el.id = `y${y}-e${sec[1]}-${m[1]}`;
+    } else if (el.tagName === 'P' && sec === 'law') {
+      const m = t.match(/^(\d+)\./);
+      if (m && el.firstElementChild && el.firstElementChild.tagName === 'STRONG') el.id = `y${y}-l${m[1]}`;
+    }
+  }
+  addQuestions(div, y);
+  for (const t of div.querySelectorAll('table')) { const w = document.createElement('div'); w.className = 'tbl'; t.replaceWith(w); w.appendChild(t); }
+  const prev = y > 2014 ? `<a href="#y${y-1}">← ${y-1}</a>` : '', next = y < LAST ? `<a href="#y${y+1}">${y+1} →</a>` : '';
+  $('#main').innerHTML = `<div class="doc"><aside class="toc"><b>${y}년 제${Y.kai}회</b>${toc.map(([id, t]) => `<a href="#${id}">${esc(t)}</a>`).join('')}<a href="#q${y}">시험지로 풀기 →</a><a href="#freq">출제 빈도 →</a></aside><article id="art"></article></div>
+    <p style="display:flex;justify-content:space-between;margin-top:40px">${prev}<span></span>${next}</p>`;
+  if (D.q[y]) {
+    const tools = document.createElement('div');
+    tools.className = 'qtools';
+    tools.innerHTML = `<button type="button" data-open="1">문제 모두 펼치기</button><button type="button" data-open="0">문제 모두 접기</button><a href="#q${y}" style="align-self:center">시험지로 풀기 →</a>`;
+    tools.addEventListener('click', e => { const b = e.target.closest('button'); if (b) for (const d of div.querySelectorAll('details.qbox')) d.open = b.dataset.open === '1'; });
+    div.insertBefore(tools, div.querySelector('h2'));
+  }
+  $('#art').appendChild(div);
+  hydrate(div);
+  const target = anchor && document.getElementById(anchor);
+  if (target) { target.classList.add('hit'); target.scrollIntoView(); (document.fonts ? document.fonts.ready : Promise.resolve()).then(() => target.scrollIntoView()); } else window.scrollTo(0, 0);
+}
+
+// ── 시험문제 ───────────────────────────────────────────────
+const qOf = (y, k, n) => (D.q[y] && D.q[y][k] && D.q[y][k][n]) || null;
+const qBody = (q, preferText) => (!preferText && q.img)
+  ? `<img class="qimg" data-q="${esc(q.img)}" alt="${esc(q.t)}" width="840">`
+  : `<p class="qtext">${esc(q.t)}</p>`;
+// 문항 이미지는 연도별 묶음(qdata/연도.json)에 들어 있어, 화면에 그린 뒤 채운다
+const QIMG = {};
+function hydrate(root) {
+  for (const im of root.querySelectorAll('img[data-q]')) {
+    const [y, k] = im.dataset.q.split('/');
+    (QIMG[y] ||= fetch(`qdata/${y}.json`).then(r => r.json()).catch(() => ({}))).then(m => { if (m[k]) { im.src = m[k]; im.removeAttribute('width'); } });
+  }
+}
+function qBox(q, label, open, preferText) {
+  const d = document.createElement('details');
+  d.className = 'qbox';
+  d.open = !!open;
+  d.innerHTML = `<summary>${esc(label)}</summary><div class="qin">${qBody(q, preferText)}</div>`;
+  return d;
+}
+function addQuestions(div, y) {
+  if (!D.q[y]) return;
+  for (const el of div.querySelectorAll(`p[id^="y${y}-l"]`)) {
+    const q = qOf(y, '1', el.id.split('-l')[1]);
+    if (q) el.after(qBox(q, '문제 보기', false));
+  }
+  const ch = div.querySelector(`#y${y}-chem`);
+  let t = ch && ch.nextElementSibling;
+  while (t && t.tagName !== 'TABLE' && t.tagName !== 'H2') t = t.nextElementSibling;
+  if (t && t.tagName === 'TABLE') for (const tr of t.querySelectorAll('tbody tr')) {
+    const q = qOf(y, '1', tr.cells[0].textContent.trim());
+    if (q) tr.cells[tr.cells.length - 1].appendChild(qBox(q, '문제 보기', false));
+  }
+  for (const h of div.querySelectorAll(`h3[id^="y${y}-e"]`)) {
+    const [, s, n] = h.id.match(/-e(\d)-(\d+)$/);
+    const q = qOf(y, s, n);
+    if (q) h.after(qBox(q, '문제 원문', true, true));
+  }
+}
+function exam(y) {
+  const Y = D.years.find(x => x.y === y), Q = D.q[y];
+  if (!Y || !Q) return home();
+  nav('y' + y);
+  const law = Object.fromEntries(D.law.filter(l => l.y === y).map(l => [l.n, l]));
+  const chem = Object.fromEntries(D.chem.filter(c => c.y === y).map(c => [c.n, c]));
+  const ess = Object.fromEntries(D.essays.filter(e => e.y === y).map(e => [`${e.s}-${e.n}`, e]));
+  const one = Object.entries(Q['1'] || {}).map(([n, q]) => [+n, q]).sort((a, b) => a[0] - b[0]);
+  const item = (n, q, ans, href) => `<div class="qitem">${qBody(q)}<details class="ans"><summary>정답 보기</summary> ${ans} · <a href="${href}">해설로 →</a></details></div>`;
+  const lawH = one.filter(([n]) => law[n]).map(([n, q]) => { const l = law[n]; const ch = l.nv && l.nv !== l.ans ? ` (현행법 기준: ${esc(l.nv)} · ${esc(l.v)})` : ''; return item(n, q, `<b>${esc(l.ans)}</b>${ch}`, lLink(l)); }).join('');
+  const chemH = one.filter(([n]) => chem[n]).map(([n, q]) => item(n, q, `<b>${esc(chem[n].ans)}</b>`, `#y${y}-chem`)).join('');
+  const essH = ['2', '3'].map(s => {
+    const its = Object.entries(Q[s] || {}).sort((a, b) => a[0] - b[0]);
+    if (!its.length) return '';
+    return `<h2>${s}교시 서술형</h2>` + its.map(([n, q]) => { const e = ess[`${s}-${n}`]; return `<div class="qitem"><p class="qtext">${esc(q.t)}</p>${e ? `<p class="ans"><a href="${eLink(e)}">모범 답안 보기 →</a></p>` : ''}</div>`; }).join('');
+  }).join('');
+  $('#main').innerHTML = `<div class="exam"><h1>${y}년 제${Y.kai}회 시험지</h1>
+    <p class="lead">Q-net 공개 시험문제(보존과학)입니다. 정답은 문항마다 눌러서 확인하세요. <a href="#y${y}">해설 전체 보기 →</a></p>
+    <h2>1교시 법령</h2>${lawH}<h2>1교시 화학</h2>${chemH}${essH}
+    <p style="display:flex;justify-content:space-between;margin-top:40px">${y > 2014 ? `<a href="#q${y-1}">← ${y-1} 시험지</a>` : ''}<span></span>${y < LAST ? `<a href="#q${y+1}">${y+1} 시험지 →</a>` : ''}</p></div>`;
+  hydrate($('#main'));
+  window.scrollTo(0, 0);
+}
+
+function buildIndex() {
+  for (const Y of D.years) {
+    let head = `${Y.y}년`, id = `y${Y.y}`, buf = [];
+    const flush = () => { if (buf.length) IDX.push({y: Y.y, head, id, text: buf.join(' ').replace(/[*#|>`-]+/g, ' ').replace(/\s+/g, ' ')}); buf = []; };
+    let sec = '';
+    for (const line of Y.md.split('\n')) {
+      let m;
+      if ((m = line.match(/^## (.+)/))) { flush(); const t = m[1]; sec = /법령/.test(t) ? 'law' : /화학/.test(t) ? 'chem' : /^2교시/.test(t) ? 's2' : /^3교시/.test(t) ? 's3' : ''; head = `${Y.y} ${t.replace(/\s*\(.*\)$/, '')}`; id = sec ? `y${Y.y}-${sec}` : `y${Y.y}`; }
+      else if ((m = line.match(/^### (?:문제 )?(\d+)\.\s*(.+)/)) && /^s[23]$/.test(sec)) { flush(); head = `${Y.y} ${sec[1]}교시 ${m[1]}. ${m[2]}`; id = `y${Y.y}-e${sec[1]}-${m[1]}`; }
+      else if ((m = line.match(/^\*\*(\d+)\.\s*(.+?)(?:\s—|\*\*)/)) && sec === 'law') { flush(); head = `${Y.y} 법령 ${m[1]}. ${m[2]}`; id = `y${Y.y}-l${m[1]}`; }
+      buf.push(line);
+    }
+    flush();
+  }
+  // 시험문제 원문도 검색되게 한다
+  for (const [y, per] of Object.entries(D.q || {})) for (const [k, items] of Object.entries(per)) for (const [n, q] of Object.entries(items)) {
+    const law = k === '1' && +n <= 25;
+    const id = k !== '1' ? `y${y}-e${k}-${n}` : law ? `y${y}-l${n}` : `y${y}-chem`;
+    const head = k !== '1' ? `${y} ${k}교시 ${n}번 문제` : `${y} ${law ? '법령' : '화학'} ${n}번 문제`;
+    IDX.push({y: +y, head, id, text: q.t.replace(/\s+/g, ' ')});
+  }
+}
+
+function search(q) {
+  q = q.trim();
+  if (!q) { route(); return; }
+  nav('');
+  const words = q.toLowerCase().split(/\s+/);
+  const hits = IDX.filter(x => { const s = (x.head + ' ' + x.text).toLowerCase(); return words.every(w => s.includes(w)); });
+  const re = new RegExp('(' + words.map(w => w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|') + ')', 'gi');
+  const snip = t => { const i = t.toLowerCase().indexOf(words[0]); const s = t.slice(Math.max(0, i - 60), i + 140); return esc(s).replace(re, '<mark>$1</mark>'); };
+  $('#main').innerHTML = `<h1>“${esc(q)}” 검색 결과</h1><p class="lead">${hits.length}곳에서 찾았습니다.${hits.length > 80 ? ' 앞의 80곳만 보여 줍니다.' : ''}</p>` +
+    (hits.length ? hits.slice(0, 80).map(x => `<div class="res"><a href="#${x.id}">${esc(x.head)}</a><p>…${snip(x.text)}…</p></div>`).join('') : '<p>다른 낱말로 찾아보세요. 예: 탈염, 하자담보, 방사성탄소.</p>');
+}
+
+function route() {
+  const h = (location.hash || '#home').slice(1);
+  let m;
+  if (h === 'freq') freq();
+  else if (h === 'changes') changes();
+  else if (h === 'chem' || /^chem-\d\d$/.test(h)) chemUnits(h === 'chem' ? null : h);
+  else if ((m = h.match(/^cat-(\w+)$/)) && CODE[m[1]]) cat(m[1]);
+  else if ((m = h.match(/^q(\d{4})$/))) exam(+m[1]);
+  else if ((m = h.match(/^y(\d{4})(?:-(.+))?$/))) year(+m[1], m[2] ? h : null);
+  else home();
+}
+
+async function load() {
+  const res = await fetch('data.json');
+  if (!res.ok) throw new Error(res.status);
+  const reader = res.body.getReader(); const parts = []; let got = 0;
+  for (;;) { const {done, value} = await reader.read(); if (done) break; parts.push(value); got += value.length; $('#load') && ($('#load').textContent = `해설 데이터를 불러오는 중… ${(got / 1024).toFixed(0)} KB`); }
+  const buf = new Uint8Array(got); let o = 0; for (const p of parts) { buf.set(p, o); o += p.length; }
+  return JSON.parse(new TextDecoder().decode(buf));
+}
+
+let timer = null;
+$('#q').addEventListener('input', e => { clearTimeout(timer); const v = e.target.value; timer = setTimeout(() => search(v), 200); });
+$('#q').addEventListener('keydown', e => { if (e.key === 'Escape') { e.target.value = ''; route(); } });
+window.addEventListener('hashchange', () => { $('#q').value = ''; route(); });
+
+load().then(d => { D = d; D.q = D.q || {}; buildIndex(); route(); })
+  .catch(err => { $('#main').innerHTML = `<p>해설 데이터를 불러오지 못했습니다 (${esc(err.message)}). 페이지를 새로 고쳐 보세요.</p>`; });
+}
+</script>
+</body>
+</html>
